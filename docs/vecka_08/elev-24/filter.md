@@ -4,7 +4,13 @@ Mina fem visningsfilter. Resultaten är körda med tshark 3.4.10 på min server 
 
 1. `tcp.flags.syn==1 && tcp.flags.ack==0`
 Hittar: nya anslutningsförsök, SYN utan ACK. Många från en källa mot många portar är skanning.
-I min fångst: 265 träffar. 221 kommer från 172.20.1.108 mot 220 olika portar (#93–#543), alltså skanningen. 38 kommer från min server mot 172.20.1.58:1514 (#5–#623).
+I min fångst: 265 träffar:
+- 220 från 172.20.1.108:44000 mot 220 olika portar (#93–#537), alltså skanningen.
+- 38 från min server mot 172.20.1.58:1514 (#5–#623), alltså den trasiga loggklienten.
+- 1 från 172.20.1.108:52984 mot port 22 (#543), starten på den lyckade inloggningen.
+- 1 från min server mot 172.20.1.112:22 (#552), den laterala SSH-anslutningen.
+- 5 från klasskamraternas servrar .101, .110, .103, .107 och .117 mot port 80 (#13, #35, #59, #83, #609), vanliga korta HTTP-anrop.
+220 + 38 + 1 + 1 + 5 = 265. *(Rättat 30/11 efter granskning: tidigare stod 221 + 38 = 259, där #543 räknades in i skanningen och de övriga 6 inte redovisades.)*
 Hjälper med: U8.1, U8.2 och U8.4.
 
 2. `tcp.port==22`
