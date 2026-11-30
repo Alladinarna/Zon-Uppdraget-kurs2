@@ -55,16 +55,24 @@ Alla tider i UTC. Fångstens tid från tshark -t ud, loggens tid från full_log.
 | Alternativ: godkänt penetrationstest | ogrundat | Fångsten kan inte visa om någon har gett lov. Det avgörs av avtal, inte av paket | |
 | Alternativ: vanlig telemetri | fel | Etiketterna avkodas till ord med sekvensnummer, blandat med brus. Domännamnet är kamouflage | 706–738 |
 
-## Korrelation och luckor
+## Korrelationstabell – Milstolpe 8
 
-Alla tider i UTC. Fångstens tid från tshark -t ud, loggens tid från full_log.
+Tidsreferens: UTC ur fångsten. Huvudfall: elev-09.
 
-| Steg | Nätverksbevis | Loggbevis | Tidsstämpel | Lucka | Källa som hade behövts | Varför den saknades | Detektion |
-|---|---|---|---|---|---|---|---|
-| 1. Skanning (T1046) | Paket 95–, SYN mot många portar | Ingen | 11:08:58 (paket) | Ja | Paketfiltrets logg (ZON-IN-DROP) | Loggregeln har limit rate 10/minute burst 5. Den bekräftar att något händer, men visar inte en skanning mot många portar på kort tid | Zonöverträdelse borde ha larmat, men inga drop-rader kom |
-| 2. Brute force (T1110) | Paket 337–, 17 SYN mot port 22 | Ingen | 11:09:04 (paket) | Ja | sshd (authpriv) via rsyslog | Konfigurationen skickar *.info, men inga Failed password-rader kom fram för scenariot | Brute force-monitorn borde ha larmat, men inga Failed-rader kom |
-| 3. Lyckad inloggning (T1078) | Paket 695, källport 55984 | Accepted password for student, port 55984 | 11:09:21 (paket), 11:09:23 (logg) | Nej | – | – | Ingen detektion finns för lyckad inloggning |
-| 4. DNS-tunnel (T1048) | Paket 706–738, 14 frågor med långa namn | Ingen | 11:09:30 (paket) | Ja | Logg över DNS-frågor, i resolvern eller brandväggen | D3 tillåter DNS till resolvern utan loggning, och servern loggar inte sina DNS-frågor | Ingen detektion finns för DNS |
+| Steg | Nätverksbevis (paketnr + tid) | Loggbevis (tid, källa, relevant text) | Larmade en detektion? (vilken, när) | Lucka (ja/nej – vad saknas och varför) |
+|---|---|---|---|---|
+| 1 – Skanning (T1046) | Paket 95–, 11:08:58, ANGRIPARE → MIN-SERVER, SYN mot många portar | Ingen | Nej. Zonöverträdelsen borde ha larmat, men inga drop-rader kom | Ja, se luckor |
+| 2 – Brute force (T1110) | Paket 337–, 11:09:04, ANGRIPARE → MIN-SERVER tcp/22, 17 korta sessioner | Ingen | Nej. Brute force-monitorn borde ha larmat, men inga Failed-rader kom | Ja, se luckor |
+| 3 – Lyckad inloggning (T1078) | Paket 695, 11:09:21, ANGRIPARE:55984 → MIN-SERVER tcp/22 | 11:09:23, sshd på elev-09, "Accepted password for student from ANGRIPARE port 55984" | Nej, ingen detektion larmar på lyckade inloggningar | Nej |
+| 4 – DNS-tunnel (T1048) | Paket 706–738, 11:09:30, MIN-SERVER → resolvern, 14 frågor med långa namn | Ingen | Nej, ingen detektion för DNS | Ja, se luckor |
+
+## Luckor
+
+| Steg | Vad saknas? | Vilken källa hade behövts? | Varför saknas den? |
+|---|---|---|---|
+| 1 – Skanning | Loggrader för SYN mot stängda portar | Paketfiltrets logg (ZON-IN-DROP) | Loggregeln har limit rate 10/minute burst 5. Den bekräftar att något händer, men visar inte en skanning mot många portar på kort tid |
+| 2 – Brute force | Failed password-rader | sshd (authpriv) via rsyslog | Konfigurationen skickar *.info, men inga Failed password-rader kom fram för scenariot |
+| 4 – DNS-tunnel | DNS-frågorna med namn | Logg över DNS-frågor, i resolvern eller brandväggen | D3 tillåter DNS till resolvern utan loggning, och servern loggar inte sina DNS-frågor |
 
 ## Ändringsförslag
 
