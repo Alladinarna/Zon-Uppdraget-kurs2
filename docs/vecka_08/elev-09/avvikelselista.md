@@ -1,4 +1,6 @@
-## Alla tider i UTC, från fångsten.
+## Avvikelselista
+
+Alla tider i UTC, från fångsten.
 | Tid (UTC) | Flöde | Vad avviker | Paket | Säkerhet | Bedömning |
 |---|---|---|---|---|---|
 | 11:06:57 | MIN-SERVER → LOG:1514 | 38 SYN mot samma port, RST varje gång, var femte sekund. Fel port, log tar emot på 514 och 6514 | 5– | hög, jämn takt, ett mål och en port | felkonfiguration |
