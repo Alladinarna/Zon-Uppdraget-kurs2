@@ -11,7 +11,7 @@ Belägg: ip route, ip -br addr på elev-46, 11:50Z 2026-10-13.
 | Namn | Roll | Intern adress | Publik adress | Tjänster | Belägg | Zon | Klass (K/D) |
 |---|---|---|---|---|---|---|---|
 | jump | Bastion, enda vägen in till servrarna | 172.20.1.2 | 2.28.140.211 | SSH 22 | getent hosts 2026-10-13 | Adminzon | Hög/Hög |
-| log | Central loggmottagare och testtjänst | 172.20.1.58 | 46.224.108.117 | TCP 514, HTTP | getent hosts 2026-10-13 | Loggzon | Hög/Medel |
+| log | Central loggmottagare och testtjänst | 172.20.1.58 | 46.224.108.117 | TCP 514 (klartext, v1–4), TCP 6514 TLS (från v5), HTTP | getent hosts 2026-10-13 | Loggzon | Hög/Medel |
 | ctf | Kursens CTF-server. Tar emot och kontrollerar flaggor. Används via kommandon på jump (ctf-status, kontrollera, lämna-flagga). | 172.20.1.10 | 46.224.130.227 | HTTP | getent hosts 2026-10-13 | Utanför uppdraget, kursens infrastruktur | Låg/Låg |
 | Intern gateway | Router för labbnätet | 172.20.0.1 | — | Routing | ip route 11:50Z 2026-10-13 | Länknät | Hög/Hög |
 | Extern gateway | Väg mot internet, DHCP | 172.31.1.1 | — | DHCP 67, routing | ip route 11:50Z 2026-10-13 | Extern, ingen zon | Medel/Hög |

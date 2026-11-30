@@ -1,4 +1,4 @@
-# Playbook: brute force (rule.id 5712, 5760, 5763)
+# Playbook: brute force (rule.id 5710, 5712, 5760, 5763)
 
 Larmet betyder: många misslyckade inloggningar från samma källa på kort tid – någon försöker gissa sig in (brute force). Misslyckas allt är det ett försök; följs det av en lyckad inloggning är någon faktiskt inne.
 
@@ -10,7 +10,7 @@ När: starta när brute force-monitorn larmar. Börja i Alerting → Alerts för
 - Ha teamets testlogg öppen (ligger i repot) – där står planerade tester med tid, källa och konto.
 
 ## 2. Detektion & analys
-- Sök `rule.id: 5712 or rule.id: 5760 or rule.id: 5763` i wazuh-alerts-* och dra tiden till när larmet kom.
+- Sök `rule.id: 5710 or rule.id: 5712 or rule.id: 5760 or rule.id: 5763` i wazuh-alerts-* och dra tiden till när larmet kom.
 - Kolla `data.srcip` (källan) och `data.srcuser` (vilka konton de försökte på).
 - Sök `data.srcip: <källan>` utan värdfilter, men håll tiden runt larmet – slog samma källa mot fler servrar?
 - Kolla om det följdes av en lyckad inloggning: sök `rule.id: 40112` eller "Accepted" från samma källa i samma fönster. Finns det, så kom nån faktiskt in.
@@ -37,3 +37,5 @@ När: starta när brute force-monitorn larmar. Börja i Alerting → Alerts för
 - Avfärda om alla försök misslyckades, källan är en känd intern maskin, och det finns en matchande rad i testloggen. Skriv skälet i triageloggen.
 
 Korstestad 2026-11-12 (Hugo följde playbooken, Gabriel antecknade). Rättat efter korstestet: startrad tillagd (börja i Alerting → Alerts), tidsfönstret runt larmet förtydligat i sökningarna, vad man gör när testloggen inte matchar (behandla som skarpt), testloggens plats angiven, "Larmet betyder" tillagt, 5760/5763 tillagda så brute force mot riktiga konton också täcks.
+
+Rättat 2026-11-30 (Stef): 5710 (påhittat användarnamn) lagt till så att playbooken söker på samma regler som brute force-monitorerna i detektioner.md. Det är 5710 som ctf-serverns försök i U6.2 och U9.3 ger.
