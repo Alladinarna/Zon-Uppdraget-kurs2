@@ -11,12 +11,15 @@ Varje rad i flödestabellen som gäller elev-24, och var den är implementerad. 
 | F22 | In | jump 172.20.1.2 | elev-24 | icmp echo-request | Värd | `F22 ping från adminzon` | Nej | Verifierad 2/11 (F22-till från jump: 2 av 2 svar i båda körningarna och efter omstarten 08:42Z) |
 | F8 | In | Klientzon 10.40.1.0/26 (elev-09) | elev-24 | tcp/443 | Värd | `F8 klienter till intern webbapp` | Nej | Nekfallet verifierat 2/11 (F8-nek: tcp/443 från jump tyst, `ZON-IN-DROP`). F8-till körs från elev-09 och är inte körd från elev-24 |
 | F9 | In | DMZ 10.40.1.144/29 (elev-46) | elev-24 | tcp/8080 | Värd | `F9 DMZ hämtar data från appservern` | Nej | Nekfallet verifierat 2/11 (F9-nek: tcp/8080 från jump tyst, `ZON-IN-DROP`). F9-till körs från elev-46 och är inte körd från elev-24 |
-| F10 | Ut | elev-24 | Databaszon 10.40.1.160/29 (elev-38) | tcp/5432 | Värd | `F10 appen till databasen` | Nej | Kedjan ut släpper (fångst 2/11: SYN ut på eth2, elev-38 svarar RST). F10-till AVVIKER (avvisad), och orsaken kontrolleras på elev-38. F10-nek OK |
+| F10 | Ut | elev-24 | Databaszon 10.40.1.160/29 (elev-38) | tcp/5432 | Värd | `F10 appen till databasen` | Nej | Kedjan ut släpper (fångst 2/11: SYN ut på eth2, elev-38 svarar RST). F10-till AVVIKER (avvisad) även vid omkörningen 30/11. RST från elev-38 betyder att ingen tjänst lyssnar på 5432 där. Öppen punkt på elev-38, inte i elev-24:s regelverk. F10-nek OK |
 | D3/F18 | Ut | elev-24 | 185.12.64.1, 185.12.64.2 | udp/53, tcp/53 | Värd (molnet släpper alltid) | `D3/F18 DNS` | Nej | Verifierad 28/10 och 2/11 (två körningar och efter omstart) |
 | D4/F19 | Ut | elev-24 | 213.239.239.164–.166 (ntp.hetzner.com) | udp/123 | Värd + moln | värd: `D4/F19 NTP`, moln: `F19 NTP ntp.hetzner.com (D4)` | Nej | Verifierad 28/10 och 2/11 (två körningar och efter omstart). Molnregeln kontrollerades med `moln brandvägg regel lista` 2/11 |
 | D5/F12 | Ut | elev-24 | log 172.20.1.58 (bara via eth1) | tcp/6514 (TLS) | Värd | `D5/F12 loggar till log över TLS via labbnätet (v5)` | Nej | Verifierad 2/11 08:07Z (D5-till 6514 oppen, D5-nek-klartext 514 tyst). `oifname "eth1"` tillagt 08:37Z och verifierat före och efter omstart 08:38Z. Loggrader över TLS på log, se [vecka 5](../../vecka_05/elev-24/verifieringsanteckning.md) |
 | D6/F23 | Ut | elev-24 | DHCP-servrar | udp/68 → 67 | Värd (molnet släpper alltid) | `D6/F23 DHCP-förnyelse` | Nej | Inget testfall. Regeln finns i det laddade regelverket |
 | D7/F20 | Ut | elev-24 | Internet | tcp/443 | Värd + moln | värd: `D7/F20 paketuppdateringar`, moln: `F20 paketuppdateringar dnf` | Nej | Verifierad 28/10 och 2/11 (två körningar och efter omstart). Molnregeln kontrollerades med `moln brandvägg regel lista` 2/11 |
+| Labb U7.2 | In | ctf 172.20.1.10 | elev-24 | tcp/80 | Värd | `U7.2 ctf hämtar kvittot` | Nej | Labböppning (v7), verifierad med U7.2 |
+| D9 (U7.3) | In | ctf 172.20.1.10 | elev-24 | tcp/7524 | Värd | `D9 ctf ansluter till zonvakt (U7.3)` | Nej | Verifierad med U7.3. `counter` tillagd 30/11 för demon (beat 1) |
+| Labb U9.1 | In | 172.20.1.203 (kursens kontrollkälla) | elev-24 | tcp/80 | Värd | `U9.1 kontroll från annan intern källa (labb)` | Nej | Tillagd 30/11, verifierad med `kontrollera U9.1 stopp=7524 slapp=80` (80 släpps, 7524 stoppas av policy drop). Har `counter` |
 | Nekande | In och ut | Allt annat | – | – | Värd + moln | `policy drop` + `ZON-IN-DROP` / `ZON-UT-DROP` | Ja | Kedjan ut verifierad 28/10 och 2/11. Kedjan in verifierad 2/11 (80-nek, F8-nek och F9-nek från jump var tysta, `ZON-IN-DROP IN=eth1`). Molnet har inga inkommande regler |
 
 Från vecka 5 går D5/F12 på TCP 6514 med TLS och klartext på TCP 514 nekas (testfall D5-nek-klartext), se [vecka 5](../../vecka_05/elev-24/verifieringsanteckning.md). Öppningar för enskilda labbar (till exempel ctf → tcp/80) läggs bara till när labben kräver det, se [zoner-i-labbet](../zoner-i-labbet.md).
@@ -24,3 +27,5 @@ Från vecka 5 går D5/F12 på TCP 6514 med TLS och klartext på TCP 514 nekas (t
 Rader i flödestabellen som inte gäller elev-24 (t.ex. F4–F5, F11, F13) implementeras på respektive teamkamrats server.
 
 Status ändras till **Verifierad** när raden har ett godkänt test i [Bevis/](Bevis/) (sista körningen från elev-24 och från jump, efter omstart 2/11).
+
+**Omkörning 30/11 (vecka 9):** `bash test.sh testfall.csv` på elev-24 → [testprotokoll-elev-24-fran-elev-24-20261130T103707Z.csv](Bevis/testprotokoll-elev-24-fran-elev-24-20261130T103707Z.csv): 11 av 12 OK, F10-till AVVIKER som tidigare (se F10).

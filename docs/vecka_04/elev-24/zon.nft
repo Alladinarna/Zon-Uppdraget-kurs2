@@ -22,6 +22,9 @@ table inet zon {
         iif "lo" accept
         ip saddr $JUMP tcp dport 22 accept comment "D1/F16 SSH från jump"
         ip saddr $CTF tcp dport 22 accept comment "D2 kontroll från ctf"
+        ip saddr $CTF tcp dport 80 accept comment "U7.2 ctf hämtar kvittot"
+        ip saddr 172.20.1.203 tcp dport 80 counter accept comment "U9.1 kontroll från annan intern källa (labb)"
+        ip saddr $CTF tcp dport 7524 counter accept comment "D9 ctf ansluter till zonvakt (U7.3)"
         ip saddr $JUMP icmp type echo-request accept comment "F22 ping från adminzon"
         ip saddr $KLIENTZON tcp dport 443 accept comment "F8 klienter till intern webbapp"
         ip saddr $DMZ tcp dport 8080 accept comment "F9 DMZ hämtar data från appservern"
