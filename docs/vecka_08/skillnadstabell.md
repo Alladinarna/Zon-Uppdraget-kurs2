@@ -18,4 +18,4 @@ Alla fall följer liknande ordning men med vissa skillnader, hos elev 24 saknas 
 
 ## Vad skillnaderna betyder för huvudfallets tidslinje
 
-Vad betyder detta för huvudfallets tidslinje: Den laterala rörelsen ska inte läggas in i huvudfallet eftersom vi inte har belägg för att det skedde utan enbart hypoteser om att den eventuellt kan ha skett utanför fångstens tid. Lateral SSH mellan interna servrar syns i elev-24 och elev-46 men saknar loggpost på det. Beslutsunderlaget bör ändå föreslå en ändring i loggarna som fångar denna lucka.
+Den laterala rörelsen ska inte läggas in i huvudfallet eftersom vi inte har belägg för att det skedde utan enbart hypoteser om att den eventuellt kan ha skett utanför fångstens tid. Lateral SSH mellan interna servrar syns i elev-24 och elev-46 men saknar loggpost på det. Beslutsunderlaget bör ändå föreslå en ändring i loggarna som fångar denna lucka.
