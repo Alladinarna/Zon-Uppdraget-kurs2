@@ -14,8 +14,8 @@ Tider i UTC från respektive fångst. Tider jämförs inte mellan fångster – 
 
 ## Samma ordning?
 
-← skriv själv
+Alla fall följer liknande ordning men med vissa skillnader, hos elev 24 saknas bruteforce-försöken och en möjlig förklaring till det skulle kunna vara att angriparen redan fått tag på ett lösenord till ett konto men saknade vilken port den kommer åt och därför börjar med en scanning (detta är en hypotes, inte bekräftat i fångsten). Skillnad 2 gäller elev 09 (huvudfallet), i detta fallet syntes aldrig någon lateral rörelse, detta skulle kunna bero på att den antingen inte skedde alls eller att den skedde utanför fångstens tid.
 
 ## Vad skillnaderna betyder för huvudfallets tidslinje
 
-← skriv själv
+Vad betyder detta för huvudfallets tidslinje: Den laterala rörelsen ska inte läggas in i huvudfallet eftersom vi inte har belägg för att det skedde utan enbart hypoteser om att den eventuellt kan ha skett utanför fångstens tid. Lateral SSH mellan interna servrar syns i elev-24 och elev-46 men saknar loggpost på det. Beslutsunderlaget bör ändå föreslå en ändring i loggarna som fångar denna lucka.
