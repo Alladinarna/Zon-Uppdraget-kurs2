@@ -16,7 +16,7 @@ D4-nek,elev-46,185.12.64.2,123,udp,ut,avvisad,avvisad,elev-46 ut,bash /dev/udp +
 D5-till,elev-46,172.20.1.58,6514,tcp,ut,oppen,oppen,,skript
 D5-nek-514,elev-46,172.20.1.58,514,tcp,ut,tyst,tyst,elev-46 ut,skript
 D5-nek,elev-46,172.20.1.58,9000,tcp,ut,tyst,tyst,elev-46 ut,skript
-D7-till,elev-46,download.rockylinux.org,443,tcp,ut,oppen,oppen,,skript
+D7-stangd,elev-46,download.rockylinux.org,443,tcp,ut,tyst,,elev-46 ut,skript
 D7-nek,elev-46,example.com,80,tcp,ut,tyst,tyst,elev-46 ut,skript
 D8-till,ctf,172.20.1.146,80,tcp,in,oppen,oppen,,manuell (ctf-kontroll U7.2)
 D9-till,ctf,172.20.1.146,7546,tcp,in,oppen,oppen,,manuell (ctf-kontroll U7.3)
