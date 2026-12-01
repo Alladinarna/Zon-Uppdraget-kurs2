@@ -23,7 +23,8 @@ table inet zon {
     ip daddr { 213.239.239.164, 213.239.239.165, 213.239.239.166 } udp dport 123 accept comment "D4 tidssynk till Hetzner"
     oifname "eth1" ip daddr 172.20.1.58 tcp dport 6514 accept comment "D5 logg över TLS till log (F11)"
     ip daddr { 172.31.1.1, 172.20.0.1, 10.40.1.1, 255.255.255.255 } udp sport 68 udp dport 67 accept comment "D6 DHCP-förnyelse"
-    oifname "eth0" tcp dport 443 accept comment "D7 paketuppdateringar dnf"
+    # D7 avstängd 2026-12-01 – öppnas endast under patchfönster, se flödestabellen
+    #oifname "eth0" tcp dport 443 accept comment "D7 paketuppdateringar dnf"
     ip daddr 10.40.1.96/27 tcp dport 8080 accept comment "F9 webben hämtar data från appservern"
     limit rate 10/minute log prefix "ZON-UT-DROP " level info
   }
