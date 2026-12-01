@@ -14,8 +14,8 @@ Varje regel i [zon.nft](zon.nft) och [molnregler.md](molnregler.md) kopplad till
 | D4 (F19) | ut | elev-46 | 213.239.239.164–166 | udp/123 | moln | molnregel 2–4 | D4-till | verifierad |
 | D5 | ut | elev-46 | 172.20.1.58 (log) | tcp/514 | värd | "D5 logg till log" | D5-till, D5-nek | verifierad |
 | D6 (F23) | ut | elev-46 | DHCP-servern | udp 68 → 67 | värd | "D6 DHCP-förnyelse" | – | aktiv |
-| D7 (F20) | ut | elev-46 | internet (eth0) | tcp/443 | värd | "D7 paketuppdateringar dnf" | D7-till, D7-nek | verifierad |
-| D7 (F20) | ut | elev-46 | 0.0.0.0/0 | tcp/443 | moln | molnregel 5 | D7-till | verifierad |
+| D7 (F20) | ut | elev-46 | internet (eth0) | tcp/443 | värd | "D7 paketuppdateringar dnf" – bortkommenterad 2026-12-01 | D7-stangd, D7-nek | avstängd, öppnas vid patchfönster |
+| D7 (F20) | ut | elev-46 | 0.0.0.0/0 | tcp/443 | moln | molnregel 5 | D7-stangd | kvar i molnet, stängd på värden |
 | F9 | ut | elev-46 | 10.40.1.96/27 (serverzon) | tcp/8080 | värd | "F9 webben hämtar data från appservern" | F9-till, F9-nek | verifierad |
 | N1 | in + ut | alla | alla | alla | värd + moln | policy drop + "ZON-IN-DROP" / "ZON-UT-DROP", moln nekar allt utan regel | alla nek-fall | verifierad |
 
