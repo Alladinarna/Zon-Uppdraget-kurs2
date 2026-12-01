@@ -116,3 +116,23 @@ Nov 30 14:46:50 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (
   och återkommer ungefär var 10–12:e timme på båda näten.
   Om flödet inte hade fungerat hade förnyelsen inte kommit fram. Eftersom jag når servern
   via SSH från jump (D1, via eth1) hade jag blivit utelåst, och loggflödet (D5) hade tystnat: oppen
+
+## D9-nek – zonvakt från jump stoppas (jump → elev-46, 2026-12-01)
+Från jump:
+$ time timeout 3 bash -c 'exec 3<>/dev/tcp/172.20.1.146/7546'; echo rc=$?
+real    0m3.002s
+user    0m0.001s
+sys     0m0.002s
+rc=124
+→ Anslutningen från jump fick inget svar från min server. rc=124 betyder att
+  timern gick ut efter 3 s: tyst
+
+På elev-46:
+$ sudo journalctl -k --since "5 min ago" | grep ZON-IN-DROP
+Dec 01 09:32:30 elev-46 kernel: ZON-IN-DROP IN=eth1 OUT= ... SRC=172.20.1.2 DST=172.20.1.146 ... PROTO=TCP SPT=35082 DPT=7546 ... SYN
+Dec 01 09:32:31 elev-46 kernel: ZON-IN-DROP IN=eth1 OUT= ... SRC=172.20.1.2 DST=172.20.1.146 ... PROTO=TCP SPT=35082 DPT=7546 ... SYN
+→ Raderna bekräftar att det var min server som droppade anslutningen: elev-46:s egen
+  kärna loggade paketet på väg in (IN=eth1) från jump (SRC=172.20.1.2) till zonvakt
+  (DPT=7546). D9 släpper bara in ctf (.10), så jump hamnar på ZON-IN-DROP.
+  Det är en anslutning. Två rader beror på att TCP skickar om SYN efter 1 s.
+  Loggtiden är i UTC (09:32 UTC = 10:32 svensk tid).
