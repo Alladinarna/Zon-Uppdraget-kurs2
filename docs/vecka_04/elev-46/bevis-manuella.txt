@@ -97,3 +97,22 @@ mottaget 2026-11-11T11:44:04.599Z TLS | ... elev-46 kernel ZON-IN-DROP ... SPT=4
   Två rader per försök: TCP skickar om SYN efter 1 s.
   Att loggen var nästan tom vid checkpointen beror på att få försöker nå förbjudna
   portar via labb- och teamnätet; brus från internet stoppas redan i molnbrandväggen.
+
+## D6 – DHCP-förnyelse via labbnätet och teamnätet (elev-46, 2026-12-01)
+$ sudo journalctl -b | grep -iE 'DHCPACK|renewal in'
+Nov 28 13:13:32 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 28 22:31:02 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 28 23:08:16 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 29 08:31:57 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 29 09:01:42 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 29 19:36:10 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 29 20:46:08 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 30 05:19:00 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 30 08:23:01 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 30 14:46:50 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+→ Raderna visar att min server får DHCP-förnyelsen bekräftad av gatewayen på respektive nät,
+  172.20.0.1 på eth1 och 10.40.1.1 på eth2, och behåller samma adress på båda näten.
+  Det bevisar att D6 fungerar som tänkt: förnyelsen fungerar efter ändringen (2026-11-26)
+  och återkommer ungefär var 10–12:e timme på båda näten.
+  Om flödet inte hade fungerat hade förnyelsen inte kommit fram. Eftersom jag når servern
+  via SSH från jump (D1, via eth1) hade jag blivit utelåst, och loggflödet (D5) hade tystnat: oppen
