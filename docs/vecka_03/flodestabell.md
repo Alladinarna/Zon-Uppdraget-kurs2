@@ -56,7 +56,7 @@ Driftflödena är det varje teamserver (elev-46, elev-24, elev-38 och elev-09) s
 | D4 | Ut | min server → 213.239.239.164, 213.239.239.165, 213.239.239.166 (ntp.hetzner.com) | UDP 123 | Tidssynk (chrony är konfigurerad med `server ntp.hetzner.com`). Slutar tidssynken fungera kontrolleras adresserna med `getent ahostsv4 ntp.hetzner.com` | F19 | Värd och molnbrandvägg |
 | D5 | Ut | min server → log 172.20.1.58 via eth1 | TCP 6514 | Loggar (allt på nivå info och uppåt, utom mail) till loggservern över TLS med certifikatkontroll. Klartext på 514 i vecka 4, TLS på 6514 från vecka 5. Låst till eth1 | F11–F14 | Värd |
 | D6 | Ut | min server → DHCP-servern (172.31.1.1 på eth0, 172.20.0.1 på eth1, 10.40.1.1 på eth2) samt broadcast 255.255.255.255 | UDP 68 → 67 | Förnyelse av serverns adresser. Broadcast behövs om lånet går ut och servern måste fråga på nytt. Servrarna bekräftade med `journalctl` (DHCPREQUEST till 172.20.0.1 och 10.40.1.1) | F23 | Värd |
-| D7 | Ut | min server → internet | TCP 443 | Paketuppdateringar (dnf) | F20 | Värd och molnbrandvägg |
+| D7 | Ut | min server → internet | TCP 443 | Paketuppdateringar (dnf) – avstängd 2026-12-01, öppnas endast under patchfönster | F20 | Värd och molnbrandvägg |
 | D8 | In | ctf 172.20.1.10 → min server | TCP 80 | Kursens kontrolltjänst. Gör så att ctf kan komma åt webben på port 80 för att hämta kvittot i U7.2 | – (labbet) | Värd |
 | D9 | In | ctf 172.20.1.10 → min server | TCP 7500 + elevnummer (elev-24: 7524) | Kursens kontrolltjänst ansluter till zonvakt i U7.3 och kontrollerar att SELinux-policyn nekar `overtrad` | – (labbet) | Värd |
  
