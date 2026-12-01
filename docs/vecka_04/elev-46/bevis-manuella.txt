@@ -192,3 +192,11 @@ $ ping -c2 -W3 172.20.1.146
 $ ping -c2 -W3 46.224.175.57
 2 packets transmitted, 0 received, 100% packet loss
 → F22-nek: publika adressen, molnbrandväggen har ingen ICMP-regel, tyst
+
+## D10-till – webben från labbnätet (jump → elev-46, 2026-12-01)
+D10 lades till i zon.nft 2026-12-01. Ersätter testfallet F4-nek-eth1 (se 2026-11-11),
+som inte längre gäller eftersom hela labbnätet nu får nå port 80.
+$ timeout 3 bash -c 'exec 3<>/dev/tcp/172.20.1.146/80'; echo rc=$?
+rc=0
+→ Anslutningen från jump släpps igenom av D10. U9.1 godkänd 2026-12-01
+  (stopp=7546, slapp=80): oppen
