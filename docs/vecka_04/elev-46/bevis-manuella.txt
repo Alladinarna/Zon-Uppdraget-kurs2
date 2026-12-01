@@ -141,7 +141,7 @@ Dec 01 09:32:31 elev-46 kernel: ZON-IN-DROP IN=eth1 OUT= ... SRC=172.20.1.2 DST=
   Det är en anslutning. Två rader beror på att TCP skickar om SYN efter 1 s.
   Loggtiden är i UTC (09:32 UTC = 10:32 svensk tid).
 
-## D7-nek – 443 ut stängd utanför patchfönster (elev-46, 2026-12-01)
+## D7-stangd – 443 ut stängd utanför patchfönster (elev-46, 2026-12-01)
 D7 togs bort ur zon.nft 2026-12-01 efter dnf update. Regeln ligger kvar som kommentar
 och öppnas endast under patchfönster. Antal regler med comment: 12 → 11.
 $ timeout 3 bash -c '</dev/tcp/example.com/443'; echo rc=$?
