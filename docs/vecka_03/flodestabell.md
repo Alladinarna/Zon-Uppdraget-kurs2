@@ -59,6 +59,7 @@ Driftflödena är det varje teamserver (elev-46, elev-24, elev-38 och elev-09) s
 | D7 | Ut | min server → internet | TCP 443 | Paketuppdateringar (dnf) | F20 | Värd och molnbrandvägg |
 | D8 | In | ctf 172.20.1.10 → min server | TCP 80 | Kursens kontrolltjänst. Gör så att ctf kan komma åt webben på port 80 för att hämta kvittot i U7.2 | – (labbet) | Värd |
 | D9 | In | ctf 172.20.1.10 → min server | TCP 7500 + elevnummer (elev-24: 7524) | Kursens kontrolltjänst ansluter till zonvakt i U7.3 och kontrollerar att SELinux-policyn nekar `overtrad` | – (labbet) | Värd |
+| D10 | In | labbnätet 172.20.1.0/24 → min server | TCP 80 | Webben ska nås från hela labbnätet, inte bara från ctf. Kursens kontroll i U9.1 kommer från en annan adress än jump och ctf och behöver en port som släpps igenom. SSH och zonvakten är fortfarande begränsade till jump och ctf | – (labbet) | Värd |
  
 ### Interna flöden mellan teamservrarna
  
