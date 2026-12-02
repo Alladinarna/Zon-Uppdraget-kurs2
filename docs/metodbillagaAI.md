@@ -50,4 +50,5 @@
 | 2026-11-30 | vecka_08/korrelationsrapport.md | AI sammanställde rapporten ur teamets befintliga filer (Gabriels korrelationstabell och förslag, Stefs lucka om lyckad inloggning, mitt Ö10-förslag om lateral rörelse), Inget nytt innehåll. Jag kontrollerade källorna och utkastet och Gabriel och Stef granskar sina delar i pull requesten till main grenen | Hugo |
 | 2026-12-01 | bevis-manuella.txt | AI föreslog att skriva om gamla poster i testprotokollet. Jag ifrågasatte: posterna stämde vid sitt datum. Lösning: nya daterade poster, gamla lämnas orörda | Hugo |
 | 2026-12-01 | zon.nft, flodestabell.md | AI stöd vid bedömning av D7 (fast spegel eller patchfönster). Beslutet att stänga D7 och öppna vid patchfönster togs av mig | Hugo |
+| 2026-12-01 | zon.nft, testfall.csv | AI påstod att D7 satt i molnbrandväggen. Jag kontrollerade zon.nft och D7 är värdregeln oifname "eth0" tcp dport 443. AI hade fel, rättat innan något ändrades | Hugo |
 
