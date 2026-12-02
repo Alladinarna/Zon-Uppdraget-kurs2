@@ -21,3 +21,4 @@ Rader märkta *(i efterhand)* skrevs in efter att testet körts, med tider från
 | 2026-11-12 ~09:19 | Gabriel | elev-09 | elev-09 | `sudo useradd test12`, `sudo userdel -r test12` (i efterhand) | Nytt konto (5902), root-kommando |
 | 2026-11-12 ~13:06 | Gabriel | jump | elev-09 | `ssh student@172.20.1.109` ~9 försök + `ssh fejk99@172.20.1.109` ~9 försök (självtest) (i efterhand) | Brute force (5712 på fejk99; student gav 2502/5760, inget 5712 = falskt negativt) |
 | 2026-11-12 ~13:43 | Gabriel | jump | elev-09 | `ssh fejk7@172.20.1.109` 9+ försök (korstest) (i efterhand) | Brute force (5712) |
+| 2026-12-02 07:26 | Hugo | ctf (startat med `kontrollera U9.3 start` på jump) | elev-46 | 8 misslyckade SSH-inloggningar med påhittade användarnamn *(i efterhand)* | Brute force (5710/5712), T1110 |
