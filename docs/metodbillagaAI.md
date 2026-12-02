@@ -52,4 +52,7 @@
 | 2026-12-01 | bevis-manuella.txt | AI föreslog att skriva om gamla poster i testprotokollet. Jag ifrågasatte: posterna stämde vid sitt datum. Lösning: nya daterade poster, gamla lämnas orörda | Hugo |
 | 2026-12-01 | zon.nft, flodestabell.md | AI stöd vid bedömning av D7 (fast spegel eller patchfönster). Beslutet att stänga D7 och öppna vid patchfönster togs av mig | Hugo |
 | 2026-12-01 | zon.nft, testfall.csv | AI påstod att D7 satt i molnbrandväggen. Jag kontrollerade zon.nft och D7 är värdregeln oifname "eth0" tcp dport 443. AI hade fel, rättat innan något ändrades | Hugo |
+| 2026-11-25 | vecka_08/elev-09/avvikelselista.md | AI föreslog filter och hypoteser utifrån min berättelse ur fångsten (inte hela fångsten). Jag dömde 11 förslag mot paketen: 5 filter stämde, nmap ogrundat (verktyget syns inte), lyckad inloggning ogrundad i fångsten men bekräftad i loggen, godkänt penetrationstest ogrundat, och "vanlig telemetri" fel eftersom DNS-namnen avkodades till ord | Gabriel |
+| 2026-12-01 | zon.nft (elev-09), flodestabell.md (D10) | AI föreslog först D10 för hela labbnätet 172.20.1.0/24. Teamet valde den smalare regeln för bara 172.20.1.203 efter Stefs ADR-S4. Jag laddade regeln själv med nft -c och kontrollerade med kontrollera U9.1 | Gabriel |
+| 2026-12-02 | zon.nft, flodestabell.md (F6, D7) | ct state invalid drop i ut-kedjan efter Peters återkoppling, AI gav syntax och placering. AI skrev utkastet till F6 som kvarstående risk. Jag laddade reglerna själv och kontrollerade med nft list ruleset | Gabriel |
 
