@@ -17,6 +17,9 @@ table inet zon {
         iif "lo" accept
         ip saddr $JUMP tcp dport 22 accept comment "D1/F16 SSH från jump"
         ip saddr $CTF tcp dport 22 accept comment "D2 kontroll från ctf"
+        ip saddr $CTF tcp dport 80 accept comment "D8 ctf hämtar kvittot via httpd (U7.2)"
+        ip saddr 172.20.1.203 tcp dport 80 accept comment "D10 kursens kontroll från .203 når webben (U9.1)"
+        ip saddr $CTF tcp dport 7538 accept comment "D9 ctf ansluter till zonvakt (U7.3)"
         ip saddr $JUMP icmp type echo-request accept comment "F22 ping från adminzon"
         ip saddr $SERVERZON tcp dport 5432 accept comment "F10 appen till databasen"
         limit rate 10/minute log prefix "ZON-IN-DROP " level info
@@ -31,7 +34,8 @@ table inet zon {
         ip daddr $LOG tcp dport 514 accept comment "D5/F13 loggar till log (TCP 6514 med TLS från v5)"
         ip daddr $LOG tcp dport 6514 accept comment "D5/F13 loggar till log över TLS"
         udp sport 68 udp dport 67 accept comment "D6/F23 DHCP-förnyelse"
-        oifname "eth0" tcp dport 443 accept comment "D7/F20 paketuppdateringar"
+        # D7 avstängd 2026-12-02 – öppnas bara under patchfönster, se flödestabellen
+        #oifname "eth0" tcp dport 443 accept comment "D7/F20 paketuppdateringar"
         limit rate 10/minute log prefix "ZON-UT-DROP " level info
     }
 }
