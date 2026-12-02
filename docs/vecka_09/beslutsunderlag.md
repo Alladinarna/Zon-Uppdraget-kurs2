@@ -21,4 +21,14 @@ D7, som släppte ut port 443 till hela internet för paketuppdateringar, är st�
 [Krav: minst en ändring som kommer ur incidentrapporten (vecka 8). Vilka luckor som hittades (skanning, lösenordsgissning utan larm, inloggning utan larm, utförsel via DNS), vilken ändring varje lucka gav, och vilka som är genomförda och vilka som är planerade.]
 
 ## Kvarstående risker
-[Gemensamt: lösenords- och root-inloggning i SSH tillåts fortfarande på elev-46. Jump når alla servrar. Uppdateringar bara under patchfönster. Labböppningarna. Det som inte är åtgärdat ur incidentrapporten.]
+## Kvarstående risker
+
+| Risk | Varför det spelar roll | Rekommenderat nästa steg |
+|---|---|---|
+| Lösenords- och root-inloggning i SSH tillåts fortfarande (elev-46) | Lösenord kan gissas; verifiera-hardning visar GÄLLER INTE på båda | Nyckelinloggning för alla konton, därefter stängs lösenord och root av |
+| Jump når SSH på alla servrar | Den som tar över jump når alla servrar – tillit via plats (NIST 800-207 grundsats 2) | Kortlivade SSH-certifikat efter MFA, och larm på inloggning som inte kommer från jump |
+| Uppdateringar bara under patchfönster (D7) | Säkerhetsuppdateringar kommer inte in mellan fönstren | Fast dnf-spegel så att uppdateringar kan gå automatiskt utan öppen 443 mot hela internet |
+| Labböppningar för kursens kontroller (D2, D8, D9, D10) | Flöden som inte finns i kundens flödestabell | Tas bort när kursen är klar |
+| Zonvakts SELinux-policy är bredare än planerat | Tjänsten kan läsa /etc och lyssna på fler portar än sin egen | Begränsa policyn till tjänstens egen port |
+| Brute force-larmet har en tröskel | Ett långsamt eller utspritt angrepp under tröskeln syns inte | Larm per källa över längre tid, och larm på lyckad inloggning från oväntad källa |
+| [Gabriel: luckor ur incidentrapporten som inte är åtgärdade, t.ex. utförsel via DNS och skanning som inte loggas] | | |
