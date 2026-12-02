@@ -20,5 +20,5 @@ D7-nek,elev-46,example.com,80,tcp,ut,tyst,tyst,elev-46 ut,skript
 D8-till,ctf,172.20.1.146,80,tcp,in,oppen,oppen,,manuell (ctf-kontroll U7.2)
 D9-till,ctf,172.20.1.146,7546,tcp,in,oppen,oppen,,manuell (ctf-kontroll U7.3)
 D9-nek,jump,172.20.1.146,7546,tcp,in,tyst,tyst,elev-46 in,skript (körs från jump)
-D10-nek,jump,172.20.1.146,80,tcp,in,tyst,,elev-46 in,skript
+D10-nek,jump,172.20.1.146,80,tcp,in,tyst,tyst,elev-46 in,skript
 D10-till,kontroll-203,172.20.1.146,80,tcp,in,oppen,oppen,,manuell (ctf-kontroll U9.1)
