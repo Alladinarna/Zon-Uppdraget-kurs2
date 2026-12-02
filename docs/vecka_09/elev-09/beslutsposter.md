@@ -18,4 +18,11 @@ Underlag till teamets beslutsunderlag, avsnitt 5. Formen följer Nygard: titel, 
 - **Beslut:** kedjan prövas med CTF-kontrollerna: U9.2 (en händelse når loggservern över TLS, klockan är synkad) och U9.3 (åtta misslyckade inloggningar ger larm).
 - **Konsekvenser:** båda godkända 30/11 och 2/12, larmet inom ungefär en minut. Kontrollen behöver göras om efter varje ändring i loggkedjan.
 
-## Planerade
+## Planerade ändringar (ur korrelationsrapporten)
+
+| Lucka | Ändring | Status |
+|---|---|---|
+| L1 skanning | nftables-regel som loggar källor med många nya anslutningsförsök per sekund, med eget prefix och larm i Wazuh | planerad |
+| L3 DNS-tunnel | lokal resolver som loggar varje fråga och skickar den till loggservern, larm på långa namn eller många frågor till samma domän | planerad |
+| L4 lateral rörelse | SSH in bara från jump, larm på SSH mellan interna servrar | planerad |
+| L5 inloggning utan larm | ADR-G1 | föreslagen |
