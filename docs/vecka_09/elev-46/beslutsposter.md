@@ -1,0 +1,13 @@
+# Beslutsposter (ADR) – elev-46, DMZ
+
+Underlag till teamets beslutsunderlag (workshop 1, 2/12). Formen följer Nygard: titel, status, kontext, beslut och konsekvenser, plus övervägda alternativ. Varje skäl landar i en klassad tillgång, ett krav eller en fråga som ska kunna besvaras i efterhand.
+
+## ADR-H1: D7 stängd – uppdateringar bara under patchfönster
+
+- **Status:** beslutad (2026-12-01)
+- **Kontext:** Webbservern elev-46 ligger i DMZ och nås från internet. D7 släppte ut tcp/443 till hela internet så att dnf kunde hämta uppdateringar. dnf väljer själv bland 63 speglar via en spegellista, så adresserna går inte att veta i förväg. Peter påpekade i valideringen att regeln är bredare än den behöver vara. Krav: MCFFS 2026:11 4 kap. 11 § (bara godkända informationsflöden). Beslutet gäller alla servrar (teambeslut 2026-12-02). Klientzonens F6 påverkas inte.
+- **Övervägda alternativ:**
+  - Öppen 443 som tidigare: dnf-uppdateringar går att köra utan konstigheter och det är enkelt att drifta, på bekostnad av att en angripare som tagit sig in på servern kan föra ut stulen data krypterat på port 443, och skadlig kod på servern kan kontakta angriparens server och ta emot kommandon. Efter ett intrång kan en angripare ladda ned fler verktyg, till exempel för att ta sig vidare till andra servrar.
+  - Fast dnf-spegel: dnf hämtar alltid från en bestämd spegel, så D7 skulle kunna snävas in till bara den spegelns adresser i stället för hela internet. Det som fällde det var att tiden inte fanns för att göra alla ändringar i repofilerna i /etc/yum.repos.d, och testning hade inte hunnits med före leveransen. Det skulle även vara sårbart om spegeln går ner eller byter IP-adress, för då slutar uppdateringarna att fungera utan att någon märker det.
+- **Beslut:** D7 togs bort ur zon.nft och ligger kvar som kommentar. Vid patchning tas #-tecknet bort och regelverket laddas om. Då öppnas D7-flödet och patchningen kan genomföras. Efteråt läggs #-tecknet tillbaka före regeln och regelverket laddas om för att stänga flödet igen.
+- **Konsekvenser:** Bättre: om en angripare tar sig in på servern kan hen inte längre föra ut stulen data krypterat över 443, skadlig kod kan inte kontakta angriparens server över 443, och angriparen kan inte ladda ned fler verktyg den vägen för att ta sig vidare till andra servrar. Andra vägar ut, som DNS (D3), finns kvar, se incidentrapporten. Sämre: servern får inga säkerhetsuppdateringar mellan patchfönstren, och någon måste komma ihåg att öppna D7, uppdatera och stänga igen. Rekommenderat nästa steg: en fast dnf-spegel, så att uppdateringar kan gå automatiskt utan att 443 öppnas mot hela internet. Verifierat 2026-12-01: D7-stangd och D7-nek tysta, ZON-UT-DROP med DPT=443 (bevis-manuella.txt).
