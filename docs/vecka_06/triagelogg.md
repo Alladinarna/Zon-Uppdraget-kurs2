@@ -49,3 +49,11 @@
 - Vad berördes: bara elev-09 – sökning på data.srcip 172.20.1.2 utan värdfilter gav inga försök mot andra servrar. Ingen lyckad inloggning från källan i fönstret.
 - Vad ska göras: avfärda – stämmer med testloggen (13:42, Gabriel, ssh fejk7@…).
 - Fynd i playbooken: oklart var man börjar (startrad tillagd); tidsfönstret hölls inte runt larmet, en sökning gav 179 träffar över 24 h (förtydligat); inget om vad man gör när testloggen inte matchar (tillagt: behandla som skarpt); testloggens plats saknades (tillagd). Detektionen missar brute force mot riktiga konton (5760/5763), samma lucka som i posten "Falskt negativt".
+
+## Larm: brute force mot elev-46 – demo presentation
+- Triagerad av: Hugo (elev-46)
+- Observation: 8 misslyckade inloggningar, rule.id 5710 och 5712, elev-46, 2026-12-02 07:26 UTC. data.srcip 172.20.1.10, data.srcuser- varierande mellan 8 olika påhittade.
+- Vad hände: upprepade inloggningsförsök med 8 olika påhittade användarnamn från ctf servern.
+- Vad berördes: bara elev-46 – sökning på data.srcip 172.20.1.10 utan värdfilter gav inga försök mot andra servrar. Ingen lyckad inloggning från källan i fönstret.
+- Vad ska göras: avfärda – testloggen var tom men källan var intern (ctf), enligt playbooken ska man ta reda på vem som låg bakom det innan man blockerar ip adressen och i detta fall var det jag själv (hugo) som framkallade försöken för demon med "kontrollera U9.3 start".
+- Lärdom: planerade tester ska in i testloggen innan de körs. Raden för det här testet lades in i efterhand.
