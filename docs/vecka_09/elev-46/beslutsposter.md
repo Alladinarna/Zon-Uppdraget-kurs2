@@ -23,7 +23,7 @@ Underlag till teamets beslutsunderlag (workshop 1, 2/12). Formen följer Nygard:
 - **Beslut:** Zonvakt får en egen domän, zonvakt_t (zonvakt.te, .fc och .if), och SELinux står i enforcing nu och efter omstart.
 - **Konsekvenser:** Bättre: zonvakt får bara göra det policyn tillåter. overtrad nekas och loggas som AVC, även om tjänsten kör som root. Sämre/kvarstående: policyn är bredare än planerat. Zonvakt får också läsa filer i /etc och /etc/passwd, köra python3 och lyssna på valfri oreserverad port, inte bara 7546. Den får inte skriva i /etc. Att begränsa den till enbart port 7546 återstår (U7.6). Verifierat: verifiera-hardning (GÄLLER zonvakt kör i egen domän zonvakt_t, zonvakt-domänen är inte permissiv), senast 2026-12-01 efter omstart.
 
-- ## ADR-H3: Loggflödet (D5) låst till eth1
+## ADR-H3: Loggflödet (D5) låst till eth1
 
 - **Status:** beslutad (2026-11-26, efter den muntliga valideringen)
 - **Kontext:** Loggarna är beviset på vem som gjorde vad, även om servern tas över (MCFFS 2026:11 4 kap. 21 och 25 §§). Loggservern 172.20.1.58 nås via labbnätet på eth1. Regeln släppte tidigare ut tcp/6514 till loggservern utan att ange nätkort, så det var routningen som avgjorde vilken väg loggarna tog. Peter påpekade i valideringen att loggflödet inte var låst till eth1.
