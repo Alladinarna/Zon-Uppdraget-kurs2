@@ -200,3 +200,19 @@ $ timeout 3 bash -c 'exec 3<>/dev/tcp/172.20.1.146/80'; echo rc=$?
 rc=0
 → Anslutningen från jump släpps igenom av D10. U9.1 godkänd 2026-12-01
   (stopp=7546, slapp=80): oppen
+
+## D10 smalnad av – bara .203 når webben (elev-46, 2026-12-02)
+D10 släppte tidigare in hela labbnätet 172.20.1.0/24 på port 80 (2026-12-01).
+Teamet beslutade 2026-12-02 att följa Stefs ADR-S4: bara kursens kontrollkälla
+172.20.1.203 släpps in (MCFFS 2026:11 4 kap. 11 §, endast godkända informationsflöden).
+Ersätter testfallet D10-till från jump (se 2026-12-01).
+
+Från jump (test.sh):
+D10-nek,tyst,tyst,3002,OK
+→ jump (172.20.1.2) når inte längre port 80 – D10 släpper bara .203: tyst
+
+Från jump:
+$ kontrollera U9.1 stopp=7546 slapp=80
+[klistra in utskriften]
+→ Kontrollen från 172.20.1.203 släpps igenom på port 80 och stoppas på 7546.
+  D10 fungerar för den källa den är till för: oppen
