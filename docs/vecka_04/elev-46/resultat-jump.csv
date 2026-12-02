@@ -1,9 +1,9 @@
 id,forvantat,faktiskt,tid_ms,resultat
-D1-till,oppen,oppen,8,OK
+D1-till,oppen,oppen,9,OK
 F4-till,oppen,oppen,6,OK
 F4-nek,tyst,tyst,3002,OK
-F5-nek,tyst,tyst,3003,OK
+F5-nek,tyst,tyst,3002,OK
 F22-till,oppen,manuell,,
 F22-nek,tyst,manuell,,
-D9-nek,tyst,tyst,3003,OK
-D10-till,oppen,oppen,3,OK
+D9-nek,tyst,tyst,3002,OK
+D10-nek,tyst,tyst,3002,OK
