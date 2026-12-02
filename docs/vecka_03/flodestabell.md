@@ -17,7 +17,7 @@ Prefixen kommer från adressplanen ([adressplan.md](../vecka_02/adressplan.md)).
 | F3 | Gästzon (10.40.1.64/27) | Resolvrarna som DHCP delar ut (antagande: Hetzners 185.12.64.1 och 185.12.64.2) | UDP och TCP | 53 | Ut | Namnuppslag så att webben fungerar. TCP behövs när svaret är för stort för UDP | Värd (molnbrandväggen släpper alltid Hetzners resolvrar) |
 | F4 | Internet | DMZ (10.40.1.144/29) | TCP | 80 (http) | In | För att trafik ska nå företagets webb | Molnbrandvägg och värd |
 | F5 | Internet | DMZ (10.40.1.144/29) | TCP | 443 (https) | In | För att trafik ska nå företagets webb | Molnbrandvägg och värd |
-| F6 | Klientzon (10.40.1.0/26) | Internet | TCP | 80, 443 | Ut | Anställda når webb- och molntjänster (http, https) | Värd och molnbrandvägg |
+| F6 | Klientzon (10.40.1.0/26) | Internet | TCP | 80, 443 | Ut | Anställda når webb- och molntjänster (http, https). Kvarstående risk, se nedan | Värd och molnbrandvägg |
 | F7 | Klientzon (10.40.1.0/26) | Resolvrarna som DHCP delar ut (antagande: Hetzners 185.12.64.1 och 185.12.64.2) | UDP och TCP | 53 | Ut | Namnuppslag så att webben fungerar. TCP behövs när svaret är för stort för UDP | Värd (molnbrandväggen släpper alltid Hetzners resolvrar) |
 | F8 | Klientzon (10.40.1.0/26) | Serverzon (10.40.1.96/27) | TCP | 443 | Intern | Anställda använder företagets interna webbapplikationer via https | Värd |
 | F9 | DMZ (10.40.1.144/29) | Serverzon (10.40.1.96/27) | TCP | 8080 | Intern | Den publika webben hämtar data från applikationsservern | Värd |
@@ -41,6 +41,13 @@ Prefixen kommer från adressplanen ([adressplan.md](../vecka_02/adressplan.md)).
 - **På värden:** policy drop i både kedjan in och kedjan ut, med en loggregel sist i varje kedja.
 - **I molnbrandväggen:** inkommande trafik nekas om den inte är uttryckligen tillåten. Utgående trafik nekas så snart den första utgående regeln finns. Därför skrivs alla utgående rader mot internet även som molnregler.
 Påståendena om molnbrandväggen bygger på Hetzners dokumentation, se Källor längst ned.
+
+## Kvarstående risker
+
+**F6, webb ut från Klientzon**
+- Skäl: klienterna ska kunna nå webben på 80 och 443.
+- Risk: regeln släpper ut trafik till vilken adress som helst. En kapad klient kan ringa hem till en angripare på 443, och det ser ut som vanlig webbtrafik.
+- Bättre lösning: en proxy som klienterna måste gå via. Då når bara proxyn internet, och den kan logga och filtrera trafiken.
  
 ## Realisering i labbet
  
@@ -56,7 +63,7 @@ Driftflödena är det varje teamserver (elev-46, elev-24, elev-38 och elev-09) s
 | D4 | Ut | min server → 213.239.239.164, 213.239.239.165, 213.239.239.166 (ntp.hetzner.com) | UDP 123 | Tidssynk (chrony är konfigurerad med `server ntp.hetzner.com`). Slutar tidssynken fungera kontrolleras adresserna med `getent ahostsv4 ntp.hetzner.com` | F19 | Värd och molnbrandvägg |
 | D5 | Ut | min server → log 172.20.1.58 via eth1 | TCP 6514 | Loggar (allt på nivå info och uppåt, utom mail) till loggservern över TLS med certifikatkontroll. Klartext på 514 i vecka 4, TLS på 6514 från vecka 5. Låst till eth1 | F11–F14 | Värd |
 | D6 | Ut | min server → DHCP-servern (172.31.1.1 på eth0, 172.20.0.1 på eth1, 10.40.1.1 på eth2) samt broadcast 255.255.255.255 | UDP 68 → 67 | Förnyelse av serverns adresser. Broadcast behövs om lånet går ut och servern måste fråga på nytt. Servrarna bekräftade med `journalctl` (DHCPREQUEST till 172.20.0.1 och 10.40.1.1) | F23 | Värd |
-| D7 | Ut | min server → internet | TCP 443 | Paketuppdateringar (dnf) – avstängd 2026-12-01, öppnas endast under patchfönster | F20 | Värd och molnbrandvägg |
+| D7 | Ut | min server → internet | TCP 443 | Paketuppdateringar (dnf). Stängd på serverzonerna sedan 2026-12-01. Öppnas bara under patchfönster: ta bort # framför regeln i zon.nft, ladda om, kör dnf update och lägg tillbaka #. På elev-09 (Klientzon) går webbtrafiken ut via F6 | F20 | Värd och molnbrandvägg |
 | D8 | In | ctf 172.20.1.10 → min server | TCP 80 | Kursens kontrolltjänst. Gör så att ctf kan komma åt webben på port 80 för att hämta kvittot i U7.2 | – (labbet) | Värd |
 | D9 | In | ctf 172.20.1.10 → min server | TCP 7500 + elevnummer (elev-24: 7524) | Kursens kontrolltjänst ansluter till zonvakt i U7.3 och kontrollerar att SELinux-policyn nekar `overtrad` | – (labbet) | Värd |
 | D10 | In | ctf-kontroll 172.20.1.203 → min server | TCP 80 | Kursens kontroll i U9.1 ansluter från 172.20.1.203. Bara den adressen släpps in, inte hela labbnätet, eftersom plats inte ger tillit. SSH och zonvakten är fortfarande begränsade till jump och ctf | – (labbet) | Värd |
