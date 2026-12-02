@@ -2,10 +2,14 @@
 # test.sh testar bara TCP. UDP, ICMP och D1-nek (körs från elev-24) testades för hand.
 # Varje fall: kommando, utskrift och tolkning. Nekade fall bevisas med loggrader.
 
-## Senaste körning 2026-11-11 (D5 till 6514, F11-nek-v4 borttagen, D5-nek-514 ny)
-TCP-raderna i resultat-elev-46.csv kommer från denna körning. Alla OK.
-resultat-jump.csv och fångsten elev-46-test.pcap är från körningen 2026-11-02;
-jump-raderna har inte ändrats sedan dess.
+## Senaste körning 2026-12-01 (D7 avstängd, D9-nek körd, D6 belagd, omstart efter dnf update)
+TCP-raderna i resultat-elev-46.csv och resultat-jump.csv kommer från denna körning. Alla OK.
+D3/D4 är UDP och testades manuellt 2026-10-29; deras regler har inte ändrats sedan dess.
+F22 testades manuellt 2026-12-01, se nedan.
+
+## Tidigare körning 2026-11-11 (D5 till 6514, F11-nek-v4 borttagen, D5-nek-514 ny)
+
+Därefter följer den gamla texten oförändrad.
 
 ## D3-till – DNS mot tillåten resolver (elev-46, 2026-10-29)
 $ dig @185.12.64.1 example.com +short
@@ -97,3 +101,102 @@ mottaget 2026-11-11T11:44:04.599Z TLS | ... elev-46 kernel ZON-IN-DROP ... SPT=4
   Två rader per försök: TCP skickar om SYN efter 1 s.
   Att loggen var nästan tom vid checkpointen beror på att få försöker nå förbjudna
   portar via labb- och teamnätet; brus från internet stoppas redan i molnbrandväggen.
+
+## D6 – DHCP-förnyelse via labbnätet och teamnätet (elev-46, 2026-12-01)
+$ sudo journalctl -b | grep -iE 'DHCPACK|renewal in'
+Nov 28 13:13:32 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 28 22:31:02 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 28 23:08:16 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 29 08:31:57 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 29 09:01:42 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 29 19:36:10 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 29 20:46:08 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 30 05:19:00 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+Nov 30 08:23:01 elev-46 dhclient[971]: DHCPACK of 10.40.1.146 from 10.40.1.1 (xid=0xffddb35)
+Nov 30 14:46:50 elev-46 dhclient[973]: DHCPACK of 172.20.1.146 from 172.20.0.1 (xid=0x9293d46c)
+→ Raderna visar att min server får DHCP-förnyelsen bekräftad av gatewayen på respektive nät,
+  172.20.0.1 på eth1 och 10.40.1.1 på eth2, och behåller samma adress på båda näten.
+  Det bevisar att D6 fungerar som tänkt: förnyelsen fungerar efter ändringen (2026-11-26)
+  och återkommer ungefär var 10–12:e timme på båda näten.
+  Om flödet inte hade fungerat hade förnyelsen inte kommit fram. Eftersom jag når servern
+  via SSH från jump (D1, via eth1) hade jag blivit utelåst, och loggflödet (D5) hade tystnat: oppen
+
+## D9-nek – zonvakt från jump stoppas (jump → elev-46, 2026-12-01)
+Från jump:
+$ time timeout 3 bash -c 'exec 3<>/dev/tcp/172.20.1.146/7546'; echo rc=$?
+real    0m3.002s
+user    0m0.001s
+sys     0m0.002s
+rc=124
+→ Anslutningen från jump fick inget svar från min server. rc=124 betyder att
+  timern gick ut efter 3 s: tyst
+
+På elev-46:
+$ sudo journalctl -k --since "5 min ago" | grep ZON-IN-DROP
+Dec 01 09:32:30 elev-46 kernel: ZON-IN-DROP IN=eth1 OUT= ... SRC=172.20.1.2 DST=172.20.1.146 ... PROTO=TCP SPT=35082 DPT=7546 ... SYN
+Dec 01 09:32:31 elev-46 kernel: ZON-IN-DROP IN=eth1 OUT= ... SRC=172.20.1.2 DST=172.20.1.146 ... PROTO=TCP SPT=35082 DPT=7546 ... SYN
+→ Raderna bekräftar att det var min server som droppade anslutningen: elev-46:s egen
+  kärna loggade paketet på väg in (IN=eth1) från jump (SRC=172.20.1.2) till zonvakt
+  (DPT=7546). D9 släpper bara in ctf (.10), så jump hamnar på ZON-IN-DROP.
+  Det är en anslutning. Två rader beror på att TCP skickar om SYN efter 1 s.
+  Loggtiden är i UTC (09:32 UTC = 10:32 svensk tid).
+
+## D7-stangd – 443 ut stängd utanför patchfönster (elev-46, 2026-12-01)
+D7 togs bort ur zon.nft 2026-12-01 efter dnf update. Regeln ligger kvar som kommentar
+och öppnas endast under patchfönster. Antal regler med comment: 12 → 11.
+$ timeout 3 bash -c '</dev/tcp/example.com/443'; echo rc=$?
+rc=124
+$ sudo journalctl -k --since "2 min ago" | grep ZON-UT-DROP
+Dec 01 10:07:47 elev-46 kernel: ZON-UT-DROP IN= OUT=eth0 SRC=46.224.175.57 DST=104.20.23.154 ... PROTO=TCP SPT=50272 DPT=443 ... SYN
+Dec 01 10:07:48 elev-46 kernel: ZON-UT-DROP IN= OUT=eth0 SRC=46.224.175.57 DST=104.20.23.154 ... PROTO=TCP SPT=50272 DPT=443 ... SYN
+→ Ingen anslutning efter 3 s. Loggen visar att elev-46:s egen kedja ut stoppade paketet
+  (OUT=eth0, DPT=443). TCP skickar om SYN tills tiden går ut. Loggtid i UTC: tyst
+
+## Omstartstest efter dnf update (elev-46, 2026-12-01)
+dnf update uppdaterade bland annat kernel, openssh-server, dhcp-client och systemd, sedan omstart.
+$ uname -r
+5.14.0-741.28.1.el9_9.x86_64
+$ sudo nft list ruleset | grep -c comment
+12
+$ sudo ss -tlnp
+LISTEN ... 0.0.0.0:22    ... sshd
+LISTEN ... 0.0.0.0:80    ... httpd
+LISTEN ... 0.0.0.0:7546  ... zonvakt
+LISTEN ... [::]:22       ... sshd
+$ chronyc tracking | grep Leap
+Leap status     : Normal
+$ ss -tn state established '( dport = :6514 )'
+(tom)
+$ logger -p authpriv.notice -t test "efter omstart"
+$ ss -tn state established '( dport = :6514 )'
+0  0  172.20.1.146:35146  172.20.1.58:6514
+$ sudo /usr/local/bin/verifiera-hardning
+GÄLLER SELinux i tvingande läge nu (getenforce = Enforcing)
+GÄLLER SELinux enforcing efter omstart (/etc/selinux/config)
+GÄLLER zonvakt kör i egen domän zonvakt_t
+GÄLLER zonvakt-domänen är inte permissiv
+GÄLLER httpd visar inte versionen i Server-headern
+GÄLLER INTE SSH: lösenordsinloggning avstängd
+GÄLLER INTE Förbjudet att logga in på ssh som root
+→ Ny kärna laddad, alla 12 regler laddades från zon.nft vid uppstart, sshd, httpd och zonvakt
+  lyssnar, SELinux Enforcing, tiden synkad. TLS-anslutningen till log saknades direkt efter
+  omstart eftersom rsyslog kopplar upp först när det finns något att skicka; efter en
+  testhändelse var den uppe. Två SSH-kontroller i verifiera-hardning gäller inte
+  (lösenordsinloggning och root-inloggning tillåts). Förs upp som kvarstående risk.
+
+## F22 – ping från jump (jump, 2026-12-01)
+$ ping -c2 -W3 172.20.1.146
+2 packets transmitted, 2 received, 0% packet loss
+→ F22-till: svar via labbnätet, oppen
+
+$ ping -c2 -W3 46.224.175.57
+2 packets transmitted, 0 received, 100% packet loss
+→ F22-nek: publika adressen, molnbrandväggen har ingen ICMP-regel, tyst
+
+## D10-till – webben från labbnätet (jump → elev-46, 2026-12-01)
+D10 lades till i zon.nft 2026-12-01. Ersätter testfallet F4-nek-eth1 (se 2026-11-11),
+som inte längre gäller eftersom hela labbnätet nu får nå port 80.
+$ timeout 3 bash -c 'exec 3<>/dev/tcp/172.20.1.146/80'; echo rc=$?
+rc=0
+→ Anslutningen från jump släpps igenom av D10. U9.1 godkänd 2026-12-01
+  (stopp=7546, slapp=80): oppen
