@@ -18,7 +18,7 @@ Varje regel i [zon.nft](zon.nft) och [molnregler.md](molnregler.md) kopplad till
 | D7 (F20) | ut | elev-46 | 0.0.0.0/0 | tcp/443 | moln | molnregel 5 | D7-stangd | kvar i molnet, stängd på värden |
 | F9 | ut | elev-46 | 10.40.1.96/27 (serverzon) | tcp/8080 | värd | "F9 webben hämtar data från appservern" | F9-till, F9-nek | verifierad |
 | N1 | in + ut | alla | alla | alla | värd + moln | policy drop + "ZON-IN-DROP" / "ZON-UT-DROP", moln nekar allt utan regel | alla nek-fall | verifierad |
-| D10 | in | labbnätet 172.20.1.0/24 | elev-46 (eth1) | tcp/80 | värd | "D10 webbservern ska nås av hela labbnätet (U9.1)" | D10-till | verifierad |
+| D10 | in | 172.20.1.203 (kursens kontroll) | elev-46 (eth1) | tcp/80 | värd | "D10 kursens kontroll från .203 når webben (U9.1)" | D10-till (U9.1), D10-nek | verifierad |
 
 Endast N1 loggar. Loggraderna skickas till loggservern via [60-brandvagg.conf](60-brandvagg.conf).
 
