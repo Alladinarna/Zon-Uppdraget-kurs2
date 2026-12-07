@@ -1,4 +1,4 @@
-# redesigned-palm-tree – team Alladinarna
+# Zon-Uppdraget-kurs2 – team Alladinarna
 
 Teamrepo för ITSX26, kurs 2 på Chas Academy: zonindelning, brandvägg, central loggning och detektion i en labbmiljö på Hetzner.
 
